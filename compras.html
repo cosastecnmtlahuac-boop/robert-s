@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Precios y Compras | ROBERTS FotoEstudio</title>
+  <link rel="stylesheet" href="CSS/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="solid-header">
+  <div class="logo">📸 ROBERTS</div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="compras.html" class="active">Precios y Compras</a></li>
+      <li><a href="galeria.html">Galería</a></li>
+      <li><a href="agendar.html">Agendar Cita</a></li>
+    </ul>
+  </nav>
+
+  <!-- Carrito -->
+  <div class="cart-icon" onclick="toggleCart()">
+    🛒 <span id="cart-count">0</span>
+  </div>
+</header>
+ 
+<!-- Fondo oscuro cuando el carrito está abierto -->
+<div id="cart-overlay" onclick="toggleCart()"></div>
+
+
+<section class="hero-small">
+  <h1>Catálogo de Precios</h1>
+  <p>Elige tu paquete ideal y reserva en línea 💳</p>
+</section>
+
+<section class="shop-section">
+  <div class="cards">
+
+    <!-- PAQUETE 1 -->
+    <div class="card">
+      <h3>Sesión Básica</h3>
+      <p>10 fotos editadas profesionales</p>
+      <p class="price">$500 MXN</p>
+      <button class="btn" onclick="addToCart('Sesión Básica', 500)">Agregar al carrito</button>
+    </div>
+
+    <!-- PAQUETE 2 -->
+    <div class="card">
+      <h3>Sesión Premium</h3>
+      <p>25 fotos + maquillaje profesional</p>
+      <p class="price">$1,200 MXN</p>
+      <button class="btn" onclick="addToCart('Sesión Premium', 1200)">Agregar al carrito</button>
+    </div>
+
+    <!-- PAQUETE 3 -->
+    <div class="card">
+      <h3>Sesión de Evento</h3>
+      <p>4 horas de cobertura + álbum digital</p>
+      <p class="price">$3,000 MXN</p>
+      <button class="btn" onclick="addToCart('Sesión de Evento', 3000)">Agregar al carrito</button>
+    </div>
+
+    <!-- PAQUETE NUEVO -->
+    <div class="card">
+      <h3>Sesión Familiar</h3>
+      <p>15 fotos + impresión 8x10</p>
+      <p class="price">$800 MXN</p>
+      <button class="btn" onclick="addToCart('Sesión Familiar', 800)">Agregar al carrito</button>
+    </div>
+
+    <!-- PAQUETE NUEVO -->
+    <div class="card">
+      <h3>Sesión Empresarial</h3>
+      <p>10 fotos profesionales + edición corporativa</p>
+      <p class="price">$1,500 MXN</p>
+      <button class="btn" onclick="addToCart('Sesión Empresarial', 1500)">Agregar al carrito</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- 🛒 CARRITO DESPLEGABLE -->
+<div id="cart" class="cart-panel">
+  <h2>Carrito de Compras</h2>
+
+  <ul id="cart-items"></ul>
+
+  <p class="total">Total: $<span id="cart-total">0</span> MXN</p>
+
+  <button class="btn" onclick="checkout()">Finalizar Compra</button>
+</div>
+
+
+
+<section class="contact">
+  <h2>Contáctanos</h2>
+  <p>📍 Poniente 13, Mz 1417 Lt 3, Col. del Carmen, Valle de Chalco Solidaridad</p>
+  <p>📞 55 97 12 01 91</p>
+</section>
+
+<section class="politicas">
+  <h2>Políticas y Privacidad</h2>
+  <p>
+    En <strong>ROBERTS FotoEstudio</strong> cuidamos tu privacidad. Tus datos personales y fotografías son confidenciales 
+    y se utilizan únicamente para gestionar tus reservas y compras en línea.
+  </p>
+</section>
+
+<footer>
+  <p>&copy; 2025 ROBERTS FotoEstudio | Todos los derechos reservados</p>
+</footer>
+
+<script src="carrito.js"></script>
+
+</body>
+</html>

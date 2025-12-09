@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendar Cita – ROBERTS FotoEstudio</title>
+  <link rel="stylesheet" href="CSS/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="solid-header">
+  <div class="logo">📸 ROBERTS</div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="compras.html">Precios y Compras</a></li>
+      <li><a href="galeria.html">Galería</a></li>
+      <li><a href="agendar.html" class="active">Agendar Cita</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="booking">
+  <div class="booking-wrapper">
+    <h2>Agenda tu cita</h2>
+
+    <form id="formCita" class="form-box">
+
+      <label>Nombre completo:</label>
+      <input type="text" id="nombre" name="nombre" required>
+
+      <label>Teléfono:</label>
+      <input type="tel" id="telefono" name="telefono" required>
+
+      <label>Fecha de la cita:</label>
+      <input type="date" id="fecha" name="fecha" required>
+
+      <label>Hora de la cita:</label>
+      <input type="time" id="hora" name="hora" required>
+
+      <button type="submit" class="btn">Agendar</button>
+    </form>
+    <hr>
+
+<h3>Citas registradas</h3>
+<button id="btnVerCitas" class="btn">Ver citas</button>
+
+<table id="tablaCitas" border="1" style="width:100%; margin-top:20px; display:none;">
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Teléfono</th>
+      <th>Fecha</th>
+      <th>Hora</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+
+    <p id="mensaje" class="mensaje"></p>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2025 ROBERTS FotoEstudio | Todos los derechos reservados</p>
+</footer>
+<script>
+  const form = document.getElementById("formCita");
+  const mensaje = document.getElementById("mensaje");
+
+  // --- AGENDAR CITA ---
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const datos = new FormData(form);
+
+    const respuesta = await fetch("guardar_cita.php", {
+      method: "POST",
+      body: datos
+    });
+
+    const texto = await respuesta.text();
+
+    if (texto.includes("ERROR")) {
+      mensaje.innerHTML = texto;
+      mensaje.style.color = "red";
+      return;
+    }
+
+    mensaje.innerHTML = "✔️ Tu cita ha sido registrada correctamente.";
+    mensaje.style.color = "#2ecc71";
+
+    form.reset();
+  });
+
+  // ---- VER CITAS ----
+  const btnVerCitas = document.getElementById("btnVerCitas");
+  const tabla = document.getElementById("tablaCitas");
+  const cuerpoTabla = tabla.querySelector("tbody");
+
+  btnVerCitas.addEventListener("click", async () => {
+
+    const respuesta = await fetch("obtener_citas.php");
+    const citas = await respuesta.json();
+
+    cuerpoTabla.innerHTML = ""; // Limpiar tabla
+
+    if (citas.length === 0) {
+      cuerpoTabla.innerHTML = `<tr><td colspan="4">No hay citas registradas</td></tr>`;
+    } else {
+      citas.forEach(c => {
+        cuerpoTabla.innerHTML += `
+          <tr>
+            <td>${c.nombre}</td>
+            <td>${c.telefono}</td>
+            <td>${c.fecha}</td>
+            <td>${c.hora}</td>
+          </tr>
+        `;
+      });
+    }
+
+    tabla.style.display = "table";
+  });
+</script>
+
+</body>
+</html>
